@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>DS Clinic — Доктор Салахбекова | Косметология Махачкала</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        choc:    '#2C1506',
+        brown:   '#4A2010',
+        mocha:   '#6B3A1F',
+        caramel: '#9A6B3A',
+        gold:    '#C4963A',
+        sand:    '#D4B483',
+        blush:   '#EDD9B8',
+        cream:   '#F8F0E3',
+        ivory:   '#FDFAF5',
+        ink:     '#1A0A00',
+        body:    '#4A3020',
+        muted:   '#8A6A50',
+        edge:    '#DDD0BC',
+      },
+      fontFamily: {
+        head: ['Montserrat','sans-serif'],
+        body: ['Montserrat','sans-serif'],
+      },
+    }
+  }
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;font-weight:200;background:#FDFAF5;color:#4A3020;letter-spacing:.05em}
+*{font-family:'Montserrat',sans-serif !important;font-weight:200 !important}
+h1,h2,h3,h4{font-weight:200 !important;letter-spacing:.08em;text-transform:none}
+strong,b{font-weight:300 !important}
+
+/* TOP BAR */
+.topbar{background:#2C1506;color:#EDD9B8;font-size:.8rem}
+
+/* NAV */
+.main-nav{background:#fff;border-bottom:1px solid #DDD0BC;position:sticky;top:0;z-index:100}
+.nav-link{font-size:.78rem;font-weight:200;color:#4A3020;letter-spacing:.12em;transition:color .2s;padding:.5rem 0;position:relative}
+.nav-link:hover{color:#9A6B3A}
+.nav-link::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:#C4963A;transform:scaleX(0);transition:transform .2s}
+.nav-link:hover::after{transform:scaleX(1)}
+
+/* HERO SLIDER */
+.hero{position:relative;min-height:88vh;overflow:hidden;background:#2C1506}
+.slides-wrap{position:relative;width:100%;height:88vh}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;display:flex;align-items:center;pointer-events:none}
+.slide.active{opacity:1;pointer-events:auto}
+.slide-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.75);transition:transform 6s ease}
+.slide.active .slide-bg{transform:scale(1.04)}
+.slide-overlay{position:absolute;inset:0}
+/* Arrows */
+.slider-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:20;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;backdrop-filter:blur(4px)}
+.slider-arrow:hover{background:rgba(196,150,58,.5)}
+.slider-arrow.prev{left:1.5rem}
+.slider-arrow.next{right:1.5rem}
+/* Dots */
+.slider-dots{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;gap:.6rem;z-index:20}
+.dot{width:8px;height:8px;border-radius:9999px;background:rgba(255,255,255,.4);cursor:pointer;transition:background .3s,width .3s}
+.dot.active{background:#C4963A;width:24px}
+
+/* BTN */
+.btn-gold{background:#C4963A;color:#fff;border-radius:2px;padding:.8rem 2.2rem;font-weight:300;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;transition:background .2s,transform .2s;display:inline-block;border:none;cursor:pointer}
+.btn-gold:hover{background:#9A6B3A;transform:translateY(-1px)}
+.btn-outline-gold{border:1px solid #C4963A;color:#C4963A;border-radius:2px;padding:.75rem 2rem;font-weight:300;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;transition:all .2s;display:inline-block}
+.btn-outline-gold:hover{background:#C4963A;color:#fff}
+.btn-outline-w{border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:2px;padding:.75rem 2rem;font-weight:200;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;transition:all .2s;display:inline-block}
+.btn-outline-w:hover{background:rgba(255,255,255,.12)}
+
+/* CARD */
+.card{background:#fff;border:1px solid #DDD0BC;border-radius:8px;box-shadow:0 2px 16px rgba(44,21,6,.06);transition:box-shadow .25s,border-color .25s,transform .25s}
+.card:hover{box-shadow:0 8px 32px rgba(44,21,6,.13);border-color:#C4963A;transform:translateY(-3px)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* DIVIDER */
+.gold-line{width:60px;height:2px;background:#C4963A;margin:1rem 0}
+
+/* SERVICE CARD */
+.svc-card{border-top:3px solid #C4963A;background:#fff;border-radius:0 0 8px 8px;padding:1.75rem;box-shadow:0 2px 16px rgba(44,21,6,.06);transition:box-shadow .25s,transform .25s}
+.svc-card:hover{box-shadow:0 8px 32px rgba(44,21,6,.13);transform:translateY(-3px)}
+
+/* PRICE */
+.price-tag{color:#C4963A;font-weight:600;font-size:1rem;margin-top:.75rem}
+
+/* CHAT */
+#chat-bubble{position:fixed;bottom:2rem;right:2rem;z-index:999}
+#chat-btn{width:58px;height:58px;border-radius:9999px;background:#C4963A;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 20px rgba(196,150,58,.4);transition:background .2s,transform .2s}
+#chat-btn:hover{background:#9A6B3A;transform:scale(1.07)}
+#chat-window{position:absolute;bottom:70px;right:0;width:340px;background:#fff;border-radius:12px;box-shadow:0 8px 40px rgba(44,21,6,.18);border:1px solid #DDD0BC;display:none;flex-direction:column;overflow:hidden;max-height:500px}
+#chat-window.open{display:flex}
+#chat-header{background:#2C1506;padding:1rem 1.25rem;display:flex;align-items:center;gap:.75rem}
+#chat-messages{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.65rem;min-height:180px}
+.msg-bot{background:#F8F0E3;color:#2C1506;border-radius:12px 12px 12px 3px;padding:.6rem .95rem;font-size:.85rem;max-width:85%;line-height:1.55}
+.msg-user{background:#C4963A;color:#fff;border-radius:12px 12px 3px 12px;padding:.6rem .95rem;font-size:.85rem;max-width:85%;align-self:flex-end;line-height:1.55}
+#chat-quick{padding:.5rem 1rem;display:flex;flex-wrap:wrap;gap:.35rem;border-top:1px solid #F0E4D7}
+.quick-btn{background:#F8F0E3;color:#6B3A1F;border-radius:9999px;padding:.3rem .8rem;font-size:.75rem;font-weight:500;cursor:pointer;border:1px solid #DDD0BC;transition:background .2s}
+.quick-btn:hover{background:#EDD9B8}
+#chat-input-row{padding:.7rem 1rem;border-top:1px solid #F0E4D7;display:flex;gap:.5rem}
+#chat-input{flex:1;border:1px solid #DDD0BC;border-radius:6px;padding:.45rem .8rem;font-size:.85rem;outline:none;font-family:'Inter',sans-serif;color:#2C1506;background:#FDFAF5}
+#chat-input:focus{border-color:#C4963A}
+#chat-send{background:#C4963A;color:#fff;border-radius:6px;padding:.45rem .9rem;cursor:pointer;border:none;font-size:.9rem;transition:background .2s}
+#chat-send:hover{background:#9A6B3A}
+
+/* MOBILE NAV */
+#mobile-menu{display:none}
+#mobile-menu.open{display:block}
+
+@media(max-width:768px){
+  .hero{min-height:70vh}
+  #chat-window{width:calc(100vw - 2.5rem);right:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal,.card,.svc-card{transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar py-2">
+  <div class="max-w-6xl mx-auto px-5 flex items-center justify-between flex-wrap gap-2">
+    <div class="flex items-center gap-4">
+      <span class="flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        г. Махачкала, ул. Имама Шамиля, 52г
+      </span>
+      <span class="hidden sm:flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Пн–Сб: 09:00–19:00 · Вс: по записи
+      </span>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="https://instagram.com/dr.salakhbekova" target="_blank" class="text-blush hover:text-gold transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+      <a href="https://wa.me/79064808683" target="_blank" class="text-blush hover:text-gold transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </a>
+      <a href="https://t.me/ds_clinik" target="_blank" class="text-blush hover:text-gold transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="bg-white border-b border-edge py-4">
+  <div class="max-w-6xl mx-auto px-5 flex items-center justify-between">
+    <!-- Phone -->
+    <div class="hidden md:flex flex-col">
+      <a href="https://wa.me/79064808683" class="font-thin text-choc text-lg hover:text-gold transition-colors">+7 (906) 480-86-83</a>
+      <span class="text-muted text-xs">Онлайн-запись: круглосуточно</span>
+    </div>
+    <!-- Logo -->
+    <a href="#" class="flex flex-col items-center">
+      <div class="flex items-center gap-2">
+        <svg class="w-8 h-8 text-gold" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="20" cy="20" r="17"/><path d="M20 8 C 14 14, 10 16, 10 20 C 10 25, 14 28, 20 32 C 26 28, 30 25, 30 20 C 30 16, 26 14, 20 8Z" stroke-width="1.2"/><path d="M12 20 Q 20 14 28 20" stroke-width="1.2"/></svg>
+        <div>
+          <p class="font-head text-choc leading-none" style="font-size:1.75rem;font-weight:300;letter-spacing:.35em">DS CLINIC</p>
+          <p class="text-muted text-[9px] tracking-[.3em] uppercase mt-0.5">Доктор Салахбекова</p>
+        </div>
+      </div>
+    </a>
+    <!-- CTA -->
+    <div class="hidden md:block">
+      <a href="#contacts" class="btn-gold">Записаться на приём</a>
+    </div>
+    <!-- Mobile burger -->
+    <button class="md:hidden p-2" onclick="document.getElementById('mobile-menu').classList.toggle('open')">
+      <svg class="w-6 h-6 text-choc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="main-nav">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="hidden md:flex items-center justify-center gap-8 py-3">
+      <a href="#services" class="nav-link">Услуги</a>
+      <a href="#services" class="nav-link">Цены</a>
+      <a href="#about" class="nav-link">О враче</a>
+      <a href="#results" class="nav-link">До / после</a>
+      <a href="#process" class="nav-link">Как проходит приём</a>
+      <a href="#contacts" class="nav-link">Контакты</a>
+    </div>
+  </div>
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="md:hidden bg-white border-t border-edge px-5 py-3 flex flex-col gap-3">
+    <a href="#services" class="nav-link py-2 border-b border-edge">Услуги</a>
+    <a href="#about" class="nav-link py-2 border-b border-edge">О враче</a>
+    <a href="#process" class="nav-link py-2 border-b border-edge">Как проходит приём</a>
+    <a href="#contacts" class="nav-link py-2">Контакты</a>
+    <a href="#contacts" class="btn-gold text-center mt-2">Записаться</a>
+  </div>
+</nav>
+
+<!-- HERO SLIDER -->
+<section class="hero">
+  <div class="slides-wrap" id="slider">
+
+    <!-- Слайд 1 -->
+    <div class="slide active" id="slide-0">
+      <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1600&q=80')"></div>
+      <div class="slide-overlay" style="background:linear-gradient(105deg,rgba(44,21,6,.88) 0%,rgba(44,21,6,.6) 50%,rgba(44,21,6,.2) 100%)"></div>
+      <div class="relative max-w-6xl mx-auto px-5 py-24 w-full z-10">
+        <div class="max-w-xl">
+          <p class="text-gold text-sm font-thin tracking-[.2em] uppercase mb-4">Клиника эстетической медицины</p>
+          <h2 class="font-head font-thin text-white leading-tight" style="font-size:clamp(2.4rem,5vw,4rem)">
+            Красота,<br>которой<br><em class="text-sand not-italic">можно доверять</em>
+          </h2>
+          <div class="gold-line mt-6"></div>
+          <p class="text-white/80 mt-2 leading-relaxed max-w-md" style="font-size:1.05rem">10 лет опыта, безопасные процедуры, видимый результат с первого визита.</p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="#contacts" class="btn-gold">Записаться на приём</a>
+            <a href="#services" class="btn-outline-w">Все услуги</a>
+          </div>
+          <div class="mt-10 flex flex-wrap gap-8">
+            <div><p class="font-head font-thin text-white text-4xl">10+</p><p class="text-white/60 text-sm mt-0.5">лет опыта</p></div>
+            <div class="w-px bg-white/20"></div>
+            <div><p class="font-head font-thin text-white text-4xl">32К+</p><p class="text-white/60 text-sm mt-0.5">подписчиков</p></div>
+            <div class="w-px bg-white/20"></div>
+            <div><p class="font-head font-thin text-white text-4xl">1200+</p><p class="text-white/60 text-sm mt-0.5">клиентов</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Слайд 2 -->
+    <div class="slide" id="slide-1">
+      <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=1600&q=80')"></div>
+      <div class="slide-overlay" style="background:linear-gradient(105deg,rgba(44,21,6,.88) 0%,rgba(44,21,6,.6) 50%,rgba(44,21,6,.15) 100%)"></div>
+      <div class="relative max-w-6xl mx-auto px-5 py-24 w-full z-10">
+        <div class="max-w-xl">
+          <p class="text-gold text-sm font-thin tracking-[.2em] uppercase mb-4">Процедура</p>
+          <h2 class="font-head font-thin text-white leading-tight" style="font-size:clamp(2.4rem,5vw,4rem)">
+            Ботулинотерапия<br><em class="text-sand not-italic">без эффекта маски</em>
+          </h2>
+          <div class="gold-line mt-6"></div>
+          <p class="text-white/80 mt-2 leading-relaxed max-w-md" style="font-size:1.05rem">Коррекция мимических морщин. Естественный результат, который сохраняется 4–6 месяцев.</p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="#contacts" class="btn-gold">Записаться</a>
+            <a href="#services" class="btn-outline-w">Подробнее</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Слайд 3 -->
+    <div class="slide" id="slide-2">
+      <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=1600&q=80')"></div>
+      <div class="slide-overlay" style="background:linear-gradient(105deg,rgba(44,21,6,.88) 0%,rgba(44,21,6,.6) 50%,rgba(44,21,6,.15) 100%)"></div>
+      <div class="relative max-w-6xl mx-auto px-5 py-24 w-full z-10">
+        <div class="max-w-xl">
+          <p class="text-gold text-sm font-thin tracking-[.2em] uppercase mb-4">Лечение кожи</p>
+          <h2 class="font-head font-thin text-white leading-tight" style="font-size:clamp(2.4rem,5vw,4rem)">
+            Акне под контролем —<br><em class="text-sand not-italic">навсегда</em>
+          </h2>
+          <div class="gold-line mt-6"></div>
+          <p class="text-white/80 mt-2 leading-relaxed max-w-md" style="font-size:1.05rem">Комплексный подход к лечению проблемной кожи. Онлайн и офлайн консультации.</p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="#contacts" class="btn-gold">Получить консультацию</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Слайд 4 -->
+    <div class="slide" id="slide-3">
+      <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=1600&q=80')"></div>
+      <div class="slide-overlay" style="background:linear-gradient(105deg,rgba(44,21,6,.88) 0%,rgba(44,21,6,.6) 50%,rgba(44,21,6,.15) 100%)"></div>
+      <div class="relative max-w-6xl mx-auto px-5 py-24 w-full z-10">
+        <div class="max-w-xl">
+          <p class="text-gold text-sm font-thin tracking-[.2em] uppercase mb-4">Биостимуляция</p>
+          <h2 class="font-head font-thin text-white leading-tight" style="font-size:clamp(2.4rem,5vw,4rem)">
+            Полимолочная кислота —<br><em class="text-sand not-italic">молодость изнутри</em>
+          </h2>
+          <div class="gold-line mt-6"></div>
+          <p class="text-white/80 mt-2 leading-relaxed max-w-md" style="font-size:1.05rem">Запускает выработку собственного коллагена. Объём и упругость без операций.</p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="#contacts" class="btn-gold">Записаться</a>
+            <a href="#services" class="btn-outline-w">Узнать цену</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Стрелки -->
+  <button class="slider-arrow prev" onclick="changeSlide(-1)">
+    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <button class="slider-arrow next" onclick="changeSlide(1)">
+    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+
+  <!-- Точки -->
+  <div class="slider-dots">
+    <div class="dot active" onclick="goSlide(0)"></div>
+    <div class="dot" onclick="goSlide(1)"></div>
+    <div class="dot" onclick="goSlide(2)"></div>
+    <div class="dot" onclick="goSlide(3)"></div>
+  </div>
+</section>
+
+<!-- УСЛУГИ -->
+<section id="services" class="bg-ivory py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="reveal text-center">
+      <p class="text-gold text-sm font-thin tracking-[.2em] uppercase">Процедуры</p>
+      <h2 class="mt-3 font-head font-thin text-choc" style="font-size:clamp(2rem,3.6vw,3rem)">Наши услуги</h2>
+      <div class="gold-line mx-auto"></div>
+      <p class="text-body mt-2 max-w-lg mx-auto">Каждая процедура подбирается индивидуально после консультации с доктором</p>
+    </div>
+    <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <article class="reveal svc-card">
+        <svg class="w-8 h-8 text-gold mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+        <h3 class="font-head font-thin text-choc text-xl">Ботулинотерапия</h3>
+        <p class="mt-2 text-body text-sm leading-relaxed">Коррекция мимических морщин, подтяжка бровей и уголков рта. Естественный результат без эффекта «маски».</p>
+        <p class="price-tag">от 5 000 ₽</p>
+        <a href="#contacts" class="inline-block mt-4 text-gold text-sm font-thin hover:text-caramel transition-colors">Записаться →</a>
+      </article>
+
+      <article class="reveal svc-card">
+        <svg class="w-8 h-8 text-gold mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <h3 class="font-head font-thin text-choc text-xl">Субцизия рубцов</h3>
+        <p class="mt-2 text-body text-sm leading-relaxed">Эффективное лечение постакне и застарелых рубцов. Кожа разглаживается, текстура выравнивается.</p>
+        <p class="price-tag">от 8 000 ₽</p>
+        <a href="#contacts" class="inline-block mt-4 text-gold text-sm font-thin hover:text-caramel transition-colors">Записаться →</a>
+      </article>
+
+      <article class="reveal svc-card">
+        <svg class="w-8 h-8 text-gold mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8 14s-.5 5 4 5 4-5 4-5"/></svg>
+        <h3 class="font-head font-thin text-choc text-xl">Лечение акне</h3>
+        <p class="mt-2 text-body text-sm leading-relaxed">Комплексный подход: от чистки до медикаментозного лечения. Убираем акне и предотвращаем рецидивы.</p>
+        <p class="price-tag">от 3 000 ₽</p>
+        <a href="#contacts" class="inline-block mt-4 text-gold text-sm font-thin hover:text-caramel transition-colors">Записаться →</a>
+      </article>
+
+      <article class="reveal svc-card">
+        <svg class="w-8 h-8 text-gold mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+        <h3 class="font-head font-thin text-choc text-xl">Полимолочная кислота</h3>
+        <p class="mt-2 text-body text-sm leading-relaxed">Биостимулятор для объёма и упругости. Восстанавливает контуры лица, запускает выработку коллагена.</p>
+        <p class="price-tag">от 15 000 ₽</p>
+        <a href="#contacts" class="inline-block mt-4 text-gold text-sm font-thin hover:text-caramel transition-colors">Записаться →</a>
+      </article>
+
+      <article class="reveal svc-card">
+        <svg class="w-8 h-8 text-gold mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        <h3 class="font-head font-thin text-choc text-xl">Зона вокруг глаз</h3>
+        <p class="mt-2 text-body text-sm leading-relaxed">Устранение тёмных кругов, мешков и мелких морщин. Взгляд становится свежим и отдохнувшим.</p>
+        <p class="price-tag">от 6 000 ₽</p>
+        <a href="#contacts" class="inline-block mt-4 text-gold text-sm font-thin hover:text-caramel transition-colors">Записаться →</a>
+      </article>
+
+      <article class="reveal svc-card">
+        <svg class="w-8 h-8 text-gold mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <h3 class="font-head font-thin text-choc text-xl">Консультация дерматолога</h3>
+        <p class="mt-2 text-body text-sm leading-relaxed">Диагностика состояния кожи, подбор индивидуального плана лечения и домашнего ухода.</p>
+        <p class="price-tag">от 1 500 ₽</p>
+        <a href="#contacts" class="inline-block mt-4 text-gold text-sm font-thin hover:text-caramel transition-colors">Записаться →</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ДО / ПОСЛЕ -->
+<section id="results" class="bg-ivory py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="reveal text-center">
+      <p class="text-gold text-sm font-thin tracking-[.2em] uppercase">Результаты</p>
+      <h2 class="mt-3 font-head font-thin text-choc" style="font-size:clamp(2rem,3.6vw,3rem)">До и после</h2>
+      <div class="gold-line mx-auto"></div>
+      <p class="text-body mt-2">Реальные результаты клиентов DS Clinic</p>
+    </div>
+
+    <!-- Кейс 1: Лечение акне -->
+    <div class="reveal mt-14">
+      <div class="bg-white rounded-2xl overflow-hidden border border-edge shadow-sm">
+        <!-- Заголовок кейса -->
+        <div class="px-8 py-5 border-b border-edge flex items-center justify-between">
+          <div>
+            <h3 class="font-head font-thin text-choc text-xl">Лечение акне</h3>
+            <p class="text-muted text-sm mt-0.5">Системная работа · 7–8 месяцев</p>
+          </div>
+          <span class="bg-cream text-caramel text-xs font-thin px-3 py-1.5 rounded-full border border-edge">Акне · Постакне</span>
+        </div>
+        <!-- Фото ДО/ПОСЛЕ -->
+        <div class="grid grid-cols-2">
+          <div class="relative">
+            <img src="case1_before.jpg" alt="До лечения акне" class="w-full object-cover" style="height:420px;object-fit:cover;object-position:center top;width:100%"/>
+            <div class="absolute bottom-0 left-0 right-0 bg-choc/80 text-center py-2.5">
+              <span class="text-white font-thin text-sm tracking-widest uppercase">До</span>
+            </div>
+          </div>
+          <div class="relative border-l border-edge">
+            <img src="case1_after.jpg" alt="После лечения акне" class="w-full object-cover" style="height:420px;object-fit:cover;object-position:center 45%;width:100%"/>
+            <div class="absolute bottom-0 left-0 right-0 bg-gold/90 text-center py-2.5">
+              <span class="text-white font-thin text-sm tracking-widest uppercase">После</span>
+            </div>
+          </div>
+        </div>
+        <div class="px-8 py-5 bg-cream/50 flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between">
+          <p class="text-body text-sm leading-relaxed max-w-lg">Лечение акне — 2 месяца терапии. Кожа очистилась, воспаления ушли, тон выровнялся.</p>
+          <a href="#contacts" class="btn-gold whitespace-nowrap text-sm">Хочу так же</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Кейс 2: Субцизия рубцов -->
+    <div class="reveal mt-8">
+      <div class="bg-white rounded-2xl overflow-hidden border border-edge shadow-sm">
+        <div class="px-8 py-5 border-b border-edge flex items-center justify-between">
+          <div>
+            <h3 class="font-head font-thin text-choc text-xl">Субцизия рубцов + RF лифтинг</h3>
+            <p class="text-muted text-sm mt-0.5">Результат уже после 2-й процедуры</p>
+          </div>
+          <span class="bg-cream text-caramel text-xs font-thin px-3 py-1.5 rounded-full border border-edge">Рубцы постакне</span>
+        </div>
+        <div class="grid grid-cols-2">
+          <div class="relative">
+            <img src="case3_before.jpg" alt="До субцизии рубцов" class="w-full object-cover" style="height:420px;object-fit:cover;object-position:center top;width:100%"/>
+            <div class="absolute bottom-0 left-0 right-0 bg-choc/80 text-center py-2.5">
+              <span class="text-white font-thin text-sm tracking-widest uppercase">До</span>
+            </div>
+          </div>
+          <div class="relative border-l border-edge">
+            <img src="case3_after.jpg" alt="После субцизии рубцов" class="w-full object-cover" style="height:420px;object-fit:cover;object-position:center top;width:100%"/>
+            <div class="absolute bottom-0 left-0 right-0 bg-gold/90 text-center py-2.5">
+              <span class="text-white font-thin text-sm tracking-widest uppercase">После</span>
+            </div>
+          </div>
+        </div>
+        <div class="px-8 py-5 bg-cream/50 flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between">
+          <p class="text-body text-sm leading-relaxed max-w-lg">Рубцы и неровный тон кожи. После комплекса процедур — субцизия рубцов и RF лифтинг — кожа разглаживается уже со второй процедуры.</p>
+          <a href="#contacts" class="btn-gold whitespace-nowrap text-sm">Хочу так же</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- О ВРАЧЕ -->
+<section id="about" class="bg-choc py-20 md:py-28 relative overflow-hidden">
+  <div class="absolute inset-0 opacity-5" style="background-image:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2260%22><circle cx=%2230%22 cy=%2230%22 r=%221%22 fill=%22%23C4963A%22/></svg>');background-size:30px 30px"></div>
+  <div class="relative max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-16 items-center">
+    <!-- Photo placeholder -->
+    <div class="reveal relative">
+      <div class="aspect-[3/4] rounded-lg overflow-hidden bg-gradient-to-br from-mocha to-brown flex items-center justify-center max-w-sm mx-auto">
+        <div class="text-center">
+          <svg class="w-20 h-20 text-gold/40 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <p class="text-gold/40 text-sm mt-3">Фото доктора</p>
+        </div>
+      </div>
+      <div class="absolute -bottom-4 -right-4 bg-gold rounded-lg p-5 shadow-xl max-w-[160px]">
+        <p class="font-head font-thin text-white text-4xl">10+</p>
+        <p class="text-white/80 text-xs mt-1">лет в косметологии</p>
+      </div>
+    </div>
+    <!-- Text -->
+    <div>
+      <p class="reveal text-gold text-sm font-thin tracking-[.2em] uppercase">О враче</p>
+      <h2 class="reveal mt-3 font-head font-thin text-white" style="font-size:clamp(2rem,3.6vw,3rem)">
+        Женнет Саидовна<br>Салахбекова
+      </h2>
+      <div class="gold-line"></div>
+      <p class="reveal text-blush leading-relaxed mt-2">
+        Врач-Дерматолог-Косметолог. Принимает в Махачкале и Москве. Специализируется на лечении акне, антивозрастной косметологии и эстетических процедурах.
+      </p>
+      <div class="reveal mt-8 space-y-4">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center flex-shrink-0">
+            <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+          <div>
+            <p class="text-white font-thin text-sm">10 лет опыта</p>
+            <p class="text-blush/70 text-xs mt-0.5">Дерматология и эстетическая косметология</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center flex-shrink-0">
+            <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+          <div>
+            <p class="text-white font-thin text-sm">Онлайн и офлайн консультации</p>
+            <p class="text-blush/70 text-xs mt-0.5">По лечению акне и уходу за кожей</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center flex-shrink-0">
+            <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+          <div>
+            <p class="text-white font-thin text-sm">Процедуры, дозволенные религией</p>
+            <p class="text-blush/70 text-xs mt-0.5">С соблюдением всех норм и ценностей</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center flex-shrink-0">
+            <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+          <div>
+            <p class="text-white font-thin text-sm">32 000+ подписчиков в Instagram</p>
+            <p class="text-blush/70 text-xs mt-0.5">Реальные отзывы и результаты клиентов</p>
+          </div>
+        </div>
+      </div>
+      <a href="#contacts" class="reveal btn-gold mt-8 inline-block">Записаться к доктору</a>
+    </div>
+  </div>
+</section>
+
+<!-- КАК ПРОХОДИТ ПРИЁМ -->
+<section id="process" class="bg-cream py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="reveal text-center">
+      <p class="text-gold text-sm font-thin tracking-[.2em] uppercase">Процесс</p>
+      <h2 class="mt-3 font-head font-thin text-choc" style="font-size:clamp(2rem,3.6vw,3rem)">Как проходит приём</h2>
+      <div class="gold-line mx-auto"></div>
+    </div>
+    <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reveal text-center">
+        <div class="w-16 h-16 rounded-full border-2 border-gold flex items-center justify-center mx-auto mb-5">
+          <span class="font-head font-thin text-gold text-2xl">01</span>
+        </div>
+        <h3 class="font-head font-thin text-choc text-xl">Запись</h3>
+        <p class="mt-2 text-body text-sm leading-relaxed">Через ИИ-ассистента, WhatsApp или Instagram в любое удобное время</p>
+      </div>
+      <div class="reveal text-center">
+        <div class="w-16 h-16 rounded-full border-2 border-gold flex items-center justify-center mx-auto mb-5">
+          <span class="font-head font-thin text-gold text-2xl">02</span>
+        </div>
+        <h3 class="font-head font-thin text-choc text-xl">Консультация</h3>
+        <p class="mt-2 text-body text-sm leading-relaxed">Доктор изучает состояние кожи и подбирает оптимальную процедуру</p>
+      </div>
+      <div class="reveal text-center">
+        <div class="w-16 h-16 rounded-full border-2 border-gold flex items-center justify-center mx-auto mb-5">
+          <span class="font-head font-thin text-gold text-2xl">03</span>
+        </div>
+        <h3 class="font-head font-thin text-choc text-xl">Процедура</h3>
+        <p class="mt-2 text-body text-sm leading-relaxed">В комфортных условиях с соблюдением всех стандартов безопасности</p>
+      </div>
+      <div class="reveal text-center">
+        <div class="w-16 h-16 rounded-full border-2 border-gold flex items-center justify-center mx-auto mb-5">
+          <span class="font-head font-thin text-gold text-2xl">04</span>
+        </div>
+        <h3 class="font-head font-thin text-choc text-xl">Результат</h3>
+        <p class="mt-2 text-body text-sm leading-relaxed">Видимый эффект и рекомендации по домашнему уходу для закрепления</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="bg-gold py-14">
+  <div class="max-w-6xl mx-auto px-5 text-center">
+    <h2 class="reveal font-head font-thin text-white" style="font-size:clamp(1.8rem,3vw,2.6rem)">Готовы к изменениям?</h2>
+    <p class="reveal text-white/80 mt-3 max-w-md mx-auto">Запишитесь на бесплатную консультацию — доктор подберёт процедуру именно для вашей кожи</p>
+    <div class="reveal mt-7 flex flex-wrap gap-4 justify-center">
+      <a href="https://wa.me/79064808683" target="_blank" class="btn-outline-w">WhatsApp</a>
+      <a href="https://instagram.com/dr.salakhbekova" target="_blank" class="btn-outline-w">Instagram</a>
+      <button onclick="document.getElementById('chat-btn').click()" class="bg-white text-gold border border-white rounded btn-gold" style="background:#fff;color:#C4963A">ИИ-ассистент</button>
+    </div>
+  </div>
+</section>
+
+<!-- КОНТАКТЫ -->
+<section id="contacts" class="bg-ivory py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="reveal text-center">
+      <p class="text-gold text-sm font-thin tracking-[.2em] uppercase">Контакты</p>
+      <h2 class="mt-3 font-head font-thin text-choc" style="font-size:clamp(2rem,3.6vw,3rem)">Запишитесь на приём</h2>
+      <div class="gold-line mx-auto"></div>
+    </div>
+    <div class="mt-14 grid md:grid-cols-3 gap-6 max-w-3xl mx-auto">
+      <a href="https://wa.me/79064808683" target="_blank" class="reveal card p-7 text-center">
+        <div class="w-14 h-14 rounded-full bg-cream border border-edge flex items-center justify-center mx-auto mb-4">
+          <svg class="w-7 h-7 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </div>
+        <h3 class="font-head font-thin text-choc text-lg">WhatsApp</h3>
+        <p class="text-muted text-sm mt-1">+7 (906) 480-86-83</p>
+      </a>
+      <a href="https://instagram.com/dr.salakhbekova" target="_blank" class="reveal card p-7 text-center">
+        <div class="w-14 h-14 rounded-full bg-cream border border-edge flex items-center justify-center mx-auto mb-4">
+          <svg class="w-7 h-7 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </div>
+        <h3 class="font-head font-thin text-choc text-lg">Instagram</h3>
+        <p class="text-muted text-sm mt-1">@dr.salakhbekova</p>
+      </a>
+      <div class="reveal card p-7 text-center cursor-pointer" onclick="document.getElementById('chat-btn').click()">
+        <div class="w-14 h-14 rounded-full bg-cream border border-edge flex items-center justify-center mx-auto mb-4">
+          <svg class="w-7 h-7 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>
+        </div>
+        <h3 class="font-head font-thin text-choc text-lg">ИИ-ассистент</h3>
+        <p class="text-muted text-sm mt-1">Ответит сразу 24/7</p>
+      </div>
+    </div>
+    <div class="reveal mt-10 card p-6 max-w-3xl mx-auto flex flex-col sm:flex-row items-center gap-4 justify-center text-center sm:text-left">
+      <svg class="w-10 h-10 text-gold flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <div>
+        <p class="font-head font-thin text-choc text-xl">г. Махачкала, ул. Имама Шамиля, 52г</p>
+        <p class="text-body text-sm mt-1">Пн–Сб: 09:00–19:00 · Вс: по записи · Также принимаем в Москве</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-choc py-10">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-2">
+        <div>
+          <p class="font-head font-thin text-white text-xl tracking-wider">DS CLINIC</p>
+          <p class="text-blush/50 text-xs tracking-widest uppercase">Доктор Салахбекова</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="https://instagram.com/dr.salakhbekova" target="_blank" class="text-blush/50 hover:text-gold transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://wa.me/79064808683" target="_blank" class="text-blush/50 hover:text-gold transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
+      <p class="text-blush/40 text-sm">© 2026 DS Clinic · Махачкала</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ИИ-АССИСТЕНТ -->
+<div id="chat-bubble">
+  <div id="chat-window">
+    <div id="chat-header">
+      <div class="w-9 h-9 rounded-full bg-gold/40 flex items-center justify-center">
+        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <div>
+        <p class="text-white font-thin text-sm">ИИ-ассистент DS Clinic</p>
+        <p class="text-blush/60 text-xs">Онлайн · Отвечает сразу</p>
+      </div>
+    </div>
+    <div id="chat-messages">
+      <div class="msg-bot">Здравствуйте! Я ассистент DS Clinic. Помогу узнать об услугах, ценах и записаться на приём.</div>
+    </div>
+    <div id="chat-quick">
+      <button class="quick-btn" onclick="showServices()">Услуги</button>
+      <button class="quick-btn" onclick="sendQuick('Цены на процедуры')">Цены</button>
+      <button class="quick-btn" onclick="sendQuick('Хочу записаться')">Записаться</button>
+      <button class="quick-btn" onclick="sendQuick('Где находитесь?')">Адрес</button>
+    </div>
+    <div id="chat-input-row">
+      <input id="chat-input" type="text" placeholder="Напишите вопрос..." onkeydown="if(event.key==='Enter')sendMsg()"/>
+      <button id="chat-send" onclick="sendMsg()">→</button>
+    </div>
+  </div>
+  <div id="chat-btn" onclick="toggleChat()">
+    <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </div>
+</div>
+
+<script>
+// SLIDER
+var curSlide=0,totalSlides=4,sliderTimer;
+function goSlide(n){
+  document.getElementById('slide-'+curSlide).classList.remove('active');
+  document.querySelectorAll('.dot')[curSlide].classList.remove('active');
+  curSlide=n;
+  document.getElementById('slide-'+curSlide).classList.add('active');
+  document.querySelectorAll('.dot')[curSlide].classList.add('active');
+}
+function changeSlide(dir){
+  goSlide((curSlide+dir+totalSlides)%totalSlides);
+  clearInterval(sliderTimer);
+  sliderTimer=setInterval(function(){goSlide((curSlide+1)%totalSlides)},5000);
+}
+sliderTimer=setInterval(function(){goSlide((curSlide+1)%totalSlides)},5000);
+
+// REVEAL
+const obs=new IntersectionObserver(function(e){e.forEach(function(el){if(el.isIntersecting)el.target.classList.add('visible')})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+
+// CHAT
+function toggleChat(){document.getElementById('chat-window').classList.toggle('open')}
+
+var chatData={
+  'услуг':'В DS Clinic доступны:\n• Ботулинотерапия — от 5 000 ₽\n• Субцизия рубцов — от 8 000 ₽\n• Лечение акне — от 3 000 ₽\n• Полимолочная кислота — от 15 000 ₽\n• Зона вокруг глаз — от 6 000 ₽\n• Консультация — от 1 500 ₽\n\nО какой процедуре рассказать подробнее?',
+  'цен':'Примерные цены:\n• Ботулинотерапия — от 5 000 ₽\n• Субцизия рубцов — от 8 000 ₽\n• Лечение акне — от 3 000 ₽\n• Полимолочная кислота — от 15 000 ₽\n• Зона вокруг глаз — от 6 000 ₽\n• Консультация — от 1 500 ₽\n\nТочную стоимость уточним на консультации.',
+  'запис':'Отлично! Для записи напишите нам:\n📱 WhatsApp: +7 (906) 480-86-83\n📸 Instagram: @ds.clinik\n\nИли оставьте имя и удобное время — администратор свяжется с вами.',
+  'адрес':'📍 г. Махачкала, ул. Имама Шамиля, 52г\n\nРежим работы:\nПн–Сб: 09:00–19:00\nВс: по записи\n\nТакже принимаем в Москве.',
+  'находит':'📍 г. Махачкала, ул. Имама Шамиля, 52г\n\nПн–Сб: 09:00–19:00 · Вс: по записи\nТакже принимаем в Москве.',
+  'ботул':'Ботулинотерапия — коррекция мимических морщин, подтяжка бровей и уголков рта.\n\nЭффект 4–6 месяцев. Процедура 30–40 минут.\nСтоимость от 5 000 ₽.\n\nЗаписаться: WhatsApp +7 (906) 480-86-83',
+  'акне':'Лечение акне в DS Clinic:\n• Профессиональная чистка\n• Медикаментозное лечение\n• Профилактика рецидивов\n\nСтоимость от 3 000 ₽. Начинается с консультации.',
+  'рубц':'Субцизия рубцов — устранение постакне и застарелых рубцов. Кожа разглаживается, текстура выравнивается.\n\nСтоимость от 8 000 ₽.',
+  'полимол':'Полимолочная кислота — биостимулятор для объёма и упругости. Запускает выработку собственного коллагена.\n\nСтоимость от 15 000 ₽.',
+  'глаз':'Коррекция зоны вокруг глаз — тёмные круги, мешки, морщины. Взгляд становится свежим.\n\nСтоимость от 6 000 ₽.',
+  'привет':'Здравствуйте! Чем могу помочь? Спрашивайте об услугах, ценах или записи.',
+  'здравств':'Здравствуйте! Рада вас видеть 😊 Чем могу помочь?',
+  'спасиб':'Пожалуйста! Если есть ещё вопросы — всегда рада помочь 😊',
+  'онлайн':'Да! В клинике доступны онлайн-консультации по лечению акне и уходу за кожей.\n\nЗапись: WhatsApp +7 (906) 480-86-83',
+};
+
+function getReply(text){
+  var t=text.toLowerCase();
+  for(var k in chatData){if(t.indexOf(k)!==-1)return chatData[k]}
+  return 'Спасибо за вопрос! Для точного ответа свяжитесь с нами:\n📱 WhatsApp: +7 (906) 480-86-83\n📸 Instagram: @dr.salakhbekova';
+}
+
+function addMsg(text,type){
+  var msgs=document.getElementById('chat-messages');
+  var d=document.createElement('div');
+  d.className=type==='user'?'msg-user':'msg-bot';
+  d.style.whiteSpace='pre-line';
+  d.textContent=text;
+  msgs.appendChild(d);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+function sendMsg(){
+  var inp=document.getElementById('chat-input');
+  var text=inp.value.trim();
+  if(!text)return;
+  inp.value='';
+  addMsg(text,'user');
+  setTimeout(function(){addMsg(getReply(text),'bot')},500);
+}
+
+function sendQuick(text){
+  addMsg(text,'user');
+  setTimeout(function(){addMsg(getReply(text),'bot')},500);
+}
+
+function showServices(){
+  addMsg('Какие услуги есть?','user');
+  setTimeout(function(){
+    addMsg('Выберите процедуру — расскажу подробнее:','bot');
+    setQuick([
+      {label:'Ботулинотерапия', text:'Ботулинотерапия'},
+      {label:'Субцизия рубцов', text:'Субцизия рубцов'},
+      {label:'Лечение акне', text:'Лечение акне'},
+      {label:'Полимолочная кислота', text:'Полимолочная кислота'},
+      {label:'Зона вокруг глаз', text:'Зона вокруг глаз'},
+      {label:'Консультация', text:'Консультация дерматолога'},
+    ]);
+  },500);
+}
+
+function setQuick(items){
+  var q=document.getElementById('chat-quick');
+  q.innerHTML='';
+  items.forEach(function(item){
+    var btn=document.createElement('button');
+    btn.className='quick-btn';
+    btn.textContent=item.label;
+    btn.onclick=function(){
+      sendQuick(item.text);
+      resetQuick();
+    };
+    q.appendChild(btn);
+  });
+}
+
+function resetQuick(){
+  document.getElementById('chat-quick').innerHTML=
+    '<button class="quick-btn" onclick="showServices()">Услуги</button>'+
+    '<button class="quick-btn" onclick="sendQuick(\'Цены на процедуры\')">Цены</button>'+
+    '<button class="quick-btn" onclick="sendQuick(\'Хочу записаться\')">Записаться</button>'+
+    '<button class="quick-btn" onclick="sendQuick(\'Где находитесь?\')">Адрес</button>';
+}
+</script>
+</body>
+</html>
